@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Writing: مايند ماب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#000000;--surface:#121212;--ink:#FFF4EA;--muted:#D9C3AE;--accent:#FF7A00;--accent-ink:#000000;--rule:#4A2A0A;--dot:#2A1A08;--code-bg:#000000;--code:#FFD9B0;--cmt:#C98A4B;--b0:#FF7A00;--b1:#FF9A2E;--b2:#FFB85C;--b3:#FF7A00;--b4:#FF9A2E;--b5:#FFB85C;color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+header{max-width:1240px;margin:0 auto;padding:36px 24px 8px}
+h1{margin:0;font-size:38px;line-height:1.3;font-weight:900}
+.pills{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.pills nav{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;overflow-x:auto}
+.pills a{flex:none;text-decoration:none;color:var(--ink);font:700 13px/1 ui-monospace,Consolas,monospace;padding:8px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--surface)}
+.pills a:hover,.pills a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+main{max-width:1240px;margin:0 auto;padding:8px 24px 96px}
+section{margin-top:44px}
+.bar{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.bar h2{margin:0;font-size:20px;font-weight:700;flex:1}
+.bar h2 span{font:700 14px ui-monospace,Consolas,monospace;background:var(--accent);color:var(--accent-ink);padding:2px 10px;border-radius:6px;margin-inline-end:10px}
+.bar button{font:600 13px "Cairo",sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--rule);border-radius:8px;padding:4px 12px;cursor:pointer}
+.bar button:hover,.bar button:focus-visible{border-color:var(--accent);outline:none}
+.panel{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px}
+.canvas{position:relative;margin:0}
+.canvas svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.canvas path{fill:none;stroke-linecap:round}
+.node{position:absolute;width:max-content;padding:7px 12px;border-radius:10px;background:var(--surface);
+  border:1.5px solid color-mix(in srgb,var(--bc) 55%,var(--surface));text-align:center;font-size:14px;line-height:1.55;color:var(--ink)}
+.node.kids{cursor:pointer}
+.node.kids:hover{box-shadow:0 2px 10px color-mix(in srgb,var(--bc) 28%,transparent)}
+.node:focus-visible{outline:2px solid var(--bc);outline-offset:3px}
+.node.d1{background:color-mix(in srgb,var(--bc) 15%,var(--surface));border-color:var(--bc);font-size:15px}
+.node.d1 .lb{font-weight:700}
+.node.root{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:12px 18px;font-size:19px;font-weight:900;line-height:1.4}
+.node.root small{display:block;font:700 12px ui-monospace,Consolas,monospace;opacity:.8;letter-spacing:.04em;margin-bottom:2px}
+.lb{font-weight:600}
+.lb code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;direction:ltr;unicode-bidi:isolate}
+.node.code .lb{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:13.5px}
+.ds{margin-top:2px;font-size:12.5px;line-height:1.6;color:var(--muted);font-weight:400}
+.ds code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:color-mix(in srgb,var(--bc) 13%,transparent);color:var(--ink);padding:0 4px;border-radius:4px;direction:ltr;unicode-bidi:isolate}
+.node.q{text-align:left;direction:ltr;font-size:13px;font-weight:600}
+.node.sol{background:var(--code-bg);color:var(--code);border-color:transparent;text-align:left;direction:ltr;font:12.5px/1.65 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:pre-wrap;font-weight:400}
+.node.sol .c{color:var(--cmt)}
+.tg{position:absolute;left:-10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--bc);color:var(--surface);font:700 14px/19px ui-monospace,Consolas,monospace;text-align:center;direction:ltr}
+.node.root .tg{background:var(--accent-ink);color:var(--accent)}
+.credit{margin:6px 0 0;color:var(--muted);font-size:15px;font-weight:600}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 56px;border-top:1px solid var(--rule);padding-top:24px}
+@media (max-width:700px){h1{font-size:28px}header{padding-top:24px}}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+#lang{font:700 14px "Cairo",sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:8px 18px;cursor:pointer}
+html[dir=ltr] .tg{left:auto;right:-10px}
+#lang{background:#FF7A00;color:#000000}
+</style>
+</head>
+<body>
+<header><h1>Report Writing: المحاضرات الخمسة و ISO</h1><button type="button" id="lang">English</button></header>
+<div class="pills"><nav id="pills"></nav></div>
+<main id="main"></main>
+<script>
+const g=(t,d,...k)=>({t,d,k});
+const LABS=[
+{tag:"محاضرة 1",title:"Technical Communication و Technical Report",k:[
+ g("Technical Communication","تحويل معلومات معقدة ومتخصصة لمحتوى واضح ومختصر وقابل للاستخدام لجمهور محدد",
+  g("الأنماط الأربعة","Listening, Speaking, Reading, Writing"),g("Purpose","بتكتب ليه"),g("Audience","بتكتب لمين")),
+ g("البحث والتحليل","",
+  g("Primary research","معلومة جديدة: تجارب، مقابلات، استبيانات"),g("Secondary research","معلومة موجودة بتقراها"),g("تحليل المعلومات","الأدق والأنسب والأحدث والأقل تحيزًا")),
+ g("Technical Report","تقرير عن موضوع تقني بلغة العلم والتكنولوجيا",
+  g("بيوصف","research process أو R&D results أو state-of-the-art"),g("أمثلة","lab reports, theses, patents, user manuals, cybersecurity assessment report"),g("الهدف","القارئ يفهم من غير ما يسأل الكاتب")),
+ g("الوضوح والقارئ","",
+  g("أسئلة Hering","What is being said? What is known and what is new? What did the author do?"),g("القارئ","عنده معرفة أساسية بس مش عارف تفاصيل مشروعك"),g("بيقيّم الأول","العنوان والشكل والتنظيم قبل التفاصيل"))
+]},
+{tag:"محاضرة 2",title:"التخطيط والعنوان",k:[
+ g("المراحل","",g("Planning","تحليل المهمة، العنوان، الـ structure"),g("Creation","المراجع، النص، الأشكال والجداول"),g("Finishing","مراجعة، PDF أو طباعة، تجليد وتوزيع")),
+ g("الوقت","",g("ضاعف تقديرك","وابدأ قبل ما يعدي تلت المدة"),g("العنوان والهيكل","يوم واحد"),g("الكتابة","3 صفحات في اليوم"),g("التصحيح والتسليم","1–2 أسبوع")),
+ g("تحليل المهمة","",g("الأسئلة","What? Who? What content? Who is the reader? Why? How? What next?"),g("ملاحظات","اكتبها فورًا وانت بتستلم المهمة")),
+ g("العنوان","",
+  g("لازم","يثير الاهتمام، يحدد الموضوع، دقيق، يمثل المحتوى"),g("ممنوع","يضلل، يخلق توقعات غلط، يطول من غير داعي، يخبي الموضوع"),
+  g("الشروط الخمسة","Clear & Accurate, True & Honest, Short & Concise, Good Speech Melody, Creates Curiosity"),
+  g("الخطوات","المهمة ثم keywords ثم تركيبها ثم كذا نسخة ثم قراية بصوت عالي ثم اختيار"),
+  g("أمثلة","ضعيف: AI Project عشان واسع. قوي: Machine Learning-Based Prediction of Student Academic Performance"))
+]},
+{tag:"محاضرة 3",title:"Structure",k:[
+ g("يعني إيه","backbone / roadmap للتقرير"),
+ g("Structure × ToC","",g("Structure","منطقي، من غير أرقام صفحات، وقت الـ planning، للكاتب"),g("ToC","نهائي، بأرقام صفحات، في التقرير النهائي، للقارئ")),
+ g("الخطوات","",g("1. جملة واحدة","الموضوع والهدف"),g("2. 4-point","من 3 لـ 4 أجزاء كبيرة"),g("3. 10-point","من 8 لـ 10 أجزاء بتفصيل أكتر"),g("4. تقسيم","قسّم الأقسام الكبيرة"),g("5. التفاصيل","كمّلها وانت بتكتب")),
+ g("القواعد","",g("Parallel structure","اللي في نفس المستوى قابل للمقارنة. Python و MySQL عناوين غلط"),g("At least two","أي قسم يتقسم لاتنين على الأقل"),g("Meaningful headings","Web-Based Library System Architecture أحسن من System"),g("Numbering","1 ثم 1.1 ثم 1.1.1 (ISO 2145)")),
+ g("الترتيب","عام لخاص، زمني، input → output",g("في CS","Problem → Requirements → Design → Implementation → Testing → Results"))
+]},
+{tag:"محاضرة 4",title:"أجزاء التقرير",k:[
+ g("الغلاف","",g("Front cover","باين والتقرير مقفول، والعنوان فيه كبير"),g("Title leaf","الصفحة الداخلية ومعلوماتها أكتر، زي المشرف")),
+ g("ToC","",g("محتواه","رقم القسم وعنوانه وصفحة البداية بس، ومطابق للتقرير"),g("Automatic","Heading styles وبعد التعديل Update Field")),
+ g("الأشكال والجداول","",g("النمط","عنوان ثم جملة تمهيدية ثم شكل أو جدول ثم مناقشة"),g("iS>","الجملة التمهيدية ناقصة"),g("الملحق","بس لو هيعطلوا القراية. الرسومات التصميمية مكانها الملحق")),
+ g("المراجع","",g("Citation","أي نص أو paraphrase أو رسمة أو جدول مش بتاعك"),g("المكان","بعد آخر فصل وقبل الملاحق، وليها رقم فصل")),
+ g("أجزاء تانية","",g("Abstract","قبل الـ Introduction، أقصاه صفحة ونصها أحسن"),g("Declaration","إنك كتبت لوحدك وذكرت مصادرك"),g("Appendix","protocols, lists, formulas, standards. الأفضل A.1, A.2")),
+ g("ترقيم الصفحات","",g("Front matter","روماني أو من غير أرقام"),g("Main text","عربي من 1"),g("Title leaf","بتتحسب ورقمها مبيظهرش"))
+]},
+{tag:"محاضرة 5",title:"جمع وترتيب المادة",k:[
+ g("قبل الجمع","العنوان، الغرض، القارئ، الـ structure"),
+ g("3 أسئلة","",g("محتاج أعرف إيه؟"),g("عندي إيه؟"),g("ناقصني إيه؟")),
+ g("الملاحظات","",g("الكارت","فكرة واحدة على وش واحد"),g("في الأول","من غير ترتيب")),
+ g("المصدر","يتسجل فورًا",g("المواقع","الـ URL وتاريخ الدخول"),g("البيانات الناقصة","متألفهاش")),
+ g("بعد الجمع","",g("فلتر"),g("رتّب","chronological أو logical"),g("وزّع ورقّم","على أقسام التقرير")),
+ g("تقرير أكتر من 20 صفحة","اجمع لكل فصل لوحده")
+]},
+{tag:"ISO",title:"الفرق بين التلاتة",k:[
+ g("ISO 2145","ترقيم الأقسام والأقسام الفرعية",g("كلمة السر","Numbering sections and subsections"),g("مثال","1، 1.1، 1.1.1")),
+ g("ISO 7144","الرسائل العلمية والمستندات اللي شبهها",g("كلمة السر","Presentation of theses and similar documents"),g("بيحدد","أسماء الأجزاء ومحتواها وترتيبها"),g("ترقيم الصفحات","الفاضية بتتحسب، والملحق ممكن A-1, A-2")),
+ g("ISO 1086","صفحة عنوان الكتب",g("كلمة السر","Title leaves of books")),
+ g("خلي بالك","ترقيم الأقسام (2145) غير ترقيم الصفحات (7144)")
+]}
+];
+const LABS_EN=[
+{tag:"Lecture 1",title:"Technical Communication and Technical Report",k:[
+ g("Technical Communication","Translating complex, specialized information into clear, concise, usable content for a specific target audience",
+  g("Four basic modes","Listening, Speaking, Reading, Writing"),g("Purpose","The reason or goal you have for writing about your topic"),g("Audience","The specific people you are writing for")),
+ g("Research and analysis","",
+  g("Primary research","Discover new information: experiments, observations, interviews, surveys, calculations"),g("Secondary research","Find existing information by reading what others wrote or said"),g("Analyze information","Most accurate, relevant, recent and unbiased")),
+ g("Technical Report","A report about a technical subject, written in the language of science and technology",
+  g("Describes","A research process, R&D results, or the current state-of-the-art"),g("Examples","Lab experiment reports, theses, patents, user manuals, cybersecurity assessment report"),g("Main goal","The reader understands the author's intention without asking for additional explanations")),
+ g("Clarity and reader","",
+  g("Hering's three questions","What is being said? What is already known and what is new? What did the author do?"),g("Reader","Basic technical knowledge, no detailed knowledge of your project"),g("Evaluates first","Presentation, title and organization before the details"))
+]},
+{tag:"Lecture 2",title:"Planning and Title",k:[
+ g("Three phases","",g("Planning","Analyze the task, create/check the title, develop the structure"),g("Creation","Search and use literature, write text, create figures and tables"),g("Finishing","Proofread, final check, create PDF/print, bind and distribute")),
+ g("Time planning","",g("Double the estimated timeframe","Start no later than after 1/3 of the total timeframe"),g("Title + structure","1 day"),g("Text creation","3 pages per day"),g("Corrections and delivery","1–2 weeks")),
+ g("Task analysis","",g("Questions","What? Who? What content? Who is the reader? Why? How? What next?"),g("Written notes","Take them immediately when accepting the task")),
+ g("Title","",
+  g("Should","Create interest, identify the main topic, be accurate, represent the actual content"),g("Should NOT","Mislead the reader, create false expectations, be unnecessarily long, hide the main topic"),
+  g("Five core requirements","Clear & Accurate, True & Honest, Short & Concise, Good Speech Melody, Creates Curiosity"),
+  g("Steps","Task → keywords → combine → title variants → read aloud → select"),
+  g("Examples","Weak: AI Project (too broad). Good: Machine Learning-Based Prediction of Student Academic Performance"))
+]},
+{tag:"Lecture 3",title:"Structure",k:[
+ g("Definition","The backbone / roadmap of the report"),
+ g("Structure vs. ToC","",g("Structure","Logical organization, no page numbers, developed during planning, helps the writer"),g("Table of Contents","Final organization, includes page numbers, used in the final report, helps the reader")),
+ g("From topic to structure","",g("1. One clear sentence","Main topic, main target and core message"),g("2. 4-point structure","3–4 major items: the skeleton / big picture"),g("3. 10-point structure","8–10 main items: detailed roadmap"),g("4. Subdivide","Chapters, subchapters and sections"),g("5. Detailed structure","Developed while writing")),
+ g("Rules of good structure","",g("Parallel structure","Sections at the same level are logically comparable. Python and MySQL are not appropriate headings"),g("At least two","A divided section has at least two subsections"),g("Meaningful headings","Web-Based Library System Architecture is better than System"),g("Numbering","1, 1.1, 1.1.1 (ISO 2145)")),
+ g("Logical structuring principles","General → specific, time sequence, input → output",g("CS projects","Problem → Requirements → Design → Implementation → Testing → Results"))
+]},
+{tag:"Lecture 4",title:"Parts of a Technical Report",k:[
+ g("Cover","",g("Front cover sheet","The outside page visible when the report is closed; large title"),g("Title leaf","The inner title page; contains more information, e.g. supervisor")),
+ g("Table of Contents","",g("Contains","Section numbers, headings and starting page, matching the report exactly"),g("Automatic ToC","Heading styles, then Update Field after editing")),
+ g("Figures and tables","",g("Pattern","Heading → introductory sentence → figure/table → discussion"),g("iS>","The introductory sentence is missing"),g("Appendix","Move only if they would disrupt reading. Design drawings go in the appendix")),
+ g("References and citations","",g("Citation","Cite any text, paraphrase, figure, diagram or table that is not yours"),g("Position","After the last text chapter, before the appendices, with its own chapter number")),
+ g("Other parts","",g("Abstract","Directly in front of the Introduction, never longer than one page (½ is better)"),g("Declaration","Written independently, all sources listed"),g("Appendix","Protocols, lists, formulas, standards. Recommended: A.1, A.2")),
+ g("Page numbering","",g("Front matter","Roman numerals or no printed numbers"),g("Main text","Arabic numerals beginning with 1"),g("Title leaf","Counted but its number is not displayed"))
+]},
+{tag:"Lecture 5",title:"Collecting and Ordering the Material",k:[
+ g("Prepare before you collect","Title, purpose, target readers, structure"),
+ g("Three questions","",g("What do I need to know?"),g("What do I already have?"),g("What is still missing?")),
+ g("Note cards","",g("One idea","Write on the front side only"),g("Collect freely","Do not worry about the final order")),
+ g("Record every source","Immediately",g("Websites","Exact URL and access date"),g("Missing details","Never invent them; return to the source and verify")),
+ g("After collecting","",g("Review and filter","Cross out irrelevant notes"),g("Choose the order","Chronological or logical"),g("Assign and number","Notes go to report sections")),
+ g("Long reports (> 20 pages)","Separate material collection for each chapter or subchapter")
+]},
+{tag:"ISO",title:"The three standards",k:[
+ g("ISO 2145","Numbering sections and subsections",g("Example","1, 1.1, 1.1.1")),
+ g("ISO 7144","Documentation – Presentation of theses and similar documents",g("Defines","Names, contents and order of the parts"),g("Pagination","Blank pages are counted; appendix pages may be A-1, A-2")),
+ g("ISO 1086","Title leaves of books"),
+ g("Note","Section numbering (2145) is not page numbering (7144)")
+]}
+];
+let EN=false;
+/* ---------- المحرك ---------- */
+const COLW=[170,210,300,300], GAP=44, VGAP=10, PAD=22;
+const OFF=[0]; for(let i=0;i<COLW.length;i++) OFF.push(OFF[i]+COLW[i]+GAP);
+const W=OFF[COLW.length-1]-GAP+8;
+
+const TOK=/(?!)/g;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function rich(t){let o="",p=0,m;TOK.lastIndex=0;while((m=TOK.exec(t))){o+=esc(t.slice(p,m.index))+"<code>"+esc(m[0])+"</code>";p=m.index+m[0].length;}return o+esc(t.slice(p));}
+function solHTML(t){return t.split("\n").map(l=>{const i=l.search(/(^|\s)#/);if(i<0)return esc(l);return esc(l.slice(0,i))+(i>0?" ":"")+'<span class="c">'+esc(l.slice(l.slice(i).search(/#/)+i))+"</span>";}).join("\n");}
+
+function prep(n,depth,bi,parent){
+  n.depth=depth;n.bi=bi;n.parent=parent;n.k=n.k||[];
+  n.k.forEach((k,i)=>prep(k,depth+1,depth===0?i%6:bi,n));
+}
+function mk(n){
+  const el=document.createElement("div");
+  el.className="node d"+Math.min(n.depth,3)+(n.root?" root":"")+(n.code?" code":"")+(n.q?" q":"")+(n.sol?" sol":"")+(n.k.length?" kids":"");
+  el.style.setProperty("--bc",n.root?"var(--accent)":"var(--b"+n.bi+")");
+  el.style.maxWidth=COLW[Math.min(n.depth,COLW.length-1)]+"px";
+  if(n.sol){el.innerHTML=solHTML(n.t);}
+  else if(n.root){el.innerHTML="<small dir=ltr>"+esc(n.tag)+"</small><span>"+esc(n.t)+"</span>";}
+  else{
+    el.innerHTML='<div class="lb" dir="'+(/[\u0600-\u06FF]/.test(n.t)?"rtl":"ltr")+'">'+(n.code||n.q?esc(n.t):rich(n.t))+"</div>"+(n.d?'<div class="ds" dir="'+(/[\u0600-\u06FF]/.test(n.d)?"rtl":"ltr")+'">'+rich(n.d)+"</div>":"");
+  }
+  if(n.k.length){
+    const tg=document.createElement("span");tg.className="tg";el.appendChild(tg);n.tg=tg;
+    el.tabIndex=0;el.setAttribute("role","button");
+  }
+  n.el=el;return el;
+}
+
+function MindMap(lab,host){
+  const root={t:lab.title,tag:lab.tag,root:1,k:lab.k};
+  prep(root,0,0,null);
+  this.root=root;
+  const canvas=document.createElement("div");canvas.className="canvas";canvas.style.width=W+"px";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");canvas.appendChild(svg);
+  const all=[];(function walk(n){all.push(n);n.k.forEach(walk);})(root);
+  all.forEach(n=>canvas.appendChild(mk(n)));
+  host.appendChild(canvas);
+  this.canvas=canvas;this.svg=svg;this.all=all;
+  const self=this;
+  all.forEach(n=>{if(!n.k.length)return;
+    const f=()=>{n.collapsed=!n.collapsed;self.layout();};
+    n.el.addEventListener("click",f);
+    n.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}});
+  });
+  this.layout();
+}
+MindMap.prototype.setAll=function(open){
+  this.all.forEach(n=>{if(n.k.length&&!n.root)n.collapsed=open?false:(n.depth>=1);});
+  this.root.collapsed=false;this.layout();
+};
+MindMap.prototype.layout=function(){
+  const root=this.root;
+  (function vis(n,show){n.el.style.display=show?"":"none";n.k.forEach(k=>vis(k,show&&!n.collapsed));})(root,true);
+  function shift(n,dy){n.cy+=dy;if(!n.collapsed)n.k.forEach(k=>shift(k,dy));}
+  function lay(n,top){
+    const h=n.el.offsetHeight;
+    if(n.collapsed||!n.k.length){n.cy=top+h/2;return h;}
+    let y=top,sum=0;
+    n.k.forEach((k,i)=>{const sh=lay(k,y);y+=sh+VGAP;sum+=sh+(i?VGAP:0);});
+    const total=Math.max(h,sum);
+    if(total>sum){const off=(total-sum)/2;n.k.forEach(k=>shift(k,off));}
+    n.cy=(n.k[0].cy+n.k[n.k.length-1].cy)/2;
+    return total;
+  }
+  const total=lay(root,PAD),H=total+PAD*2;
+  this.canvas.style.height=H+"px";
+  this.svg.setAttribute("width",W);this.svg.setAttribute("height",H);
+  let paths="";
+  (function place(n){
+    const d=Math.min(n.depth,COLW.length-1);
+    n.el.style[EN?"left":"right"]=OFF[d]+"px";
+    n.el.style.top=(n.cy-n.el.offsetHeight/2)+"px";
+    if(n.tg){n.tg.textContent=n.collapsed?"+":"\u2212";n.el.setAttribute("aria-expanded",!n.collapsed);}
+    if(n.collapsed||!n.k.length)return;
+    const px=W-OFF[d]-n.el.offsetWidth;
+    n.k.forEach(k=>{
+      const cx=W-OFF[Math.min(k.depth,COLW.length-1)],m=(px-cx)/2;
+      const col=n.root?"var(--b"+k.bi+")":"var(--b"+k.bi+")";
+      const X=v=>EN?W-v:v;
+      paths+='<path d="M'+X(px)+" "+n.cy+" C"+X(px-m)+" "+n.cy+" "+X(cx+m)+" "+k.cy+" "+X(cx)+" "+k.cy+'" stroke="'+col+'" stroke-width="'+(n.depth===0?2.4:1.6)+'" opacity=".85"/>';
+      place(k);
+    });
+  })(root);
+  this.svg.innerHTML=paths;
+};
+
+/* ---------- الصفحة ---------- */
+const main=document.getElementById("main"),pills=document.getElementById("pills"),maps=[];
+function render(){
+document.documentElement.dir=EN?"ltr":"rtl";document.documentElement.lang=EN?"en":"ar";
+document.querySelector("h1").textContent=EN?"Report Writing: the five lectures and ISO":"Report Writing: المحاضرات الخمسة و ISO";
+document.getElementById("lang").textContent=EN?"عربي":"English";
+main.innerHTML="";pills.innerHTML="";maps.length=0;
+(EN?LABS_EN:LABS).forEach((lab,i)=>{
+  const id="lab"+(i+1);
+  const a=document.createElement("a");a.href="#"+id;a.textContent=lab.tag;pills.appendChild(a);
+  const s=document.createElement("section");s.id=id;
+  s.innerHTML='<div class="bar"><h2><span dir="ltr">'+lab.tag+"</span>"+esc(lab.title)+'</h2><button type="button" data-a="open">'+(EN?"Expand all":"فتح الكل")+'</button><button type="button" data-a="close">'+(EN?"Collapse all":"قفل الكل")+'</button></div><div class="panel"></div>';
+  main.appendChild(s);
+  const m=new MindMap(lab,s.querySelector(".panel"));maps.push(m);
+  s.querySelector('[data-a="open"]').onclick=()=>m.setAll(true);
+  s.querySelector('[data-a="close"]').onclick=()=>m.setAll(false);
+});
+}
+document.getElementById("lang").onclick=()=>{EN=!EN;render();};
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>maps.forEach(m=>m.layout()));
+</script>
+</body>
+</html>
